@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tryon-check"
+description = "Did the AI change the clothes and nothing else? Checks virtual try-on videos and pictures."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Origin Labs" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "opencv-python-headless>=4.10", "ai-edge-litert>=1.3"]
+keywords = ["virtual try-on", "vton", "video editing", "evaluation", "diffusion"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://www.originlabs.im"
+Repository = "https://github.com/originlabsim/tryon-check"
+
+[project.scripts]
+tryon-check = "tryon_check.cli:main"
+
+[tool.setuptools]
+packages = ["tryon_check"]
+
+[tool.setuptools.dynamic]
+version = { attr = "tryon_check.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["models: needs the three models (54 MB, downloaded on first use)"]
