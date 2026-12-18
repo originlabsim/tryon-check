@@ -83,4 +83,4 @@ pytest -m "not models"    # fast tests only, no downloads
 
 ## Licence
 
-Apache-2.0. Made by [Origin Labs](https://www.originlabs.im), who build live try-on for online shops. The person in the examples is AI-generated.
+Apache-2.0. Made by [Origin Labs](https://www.originlabs.im), who build [real-time virtual try-on](https://www.originlabs.im/virtual-try-on/) for online shops. The person in the examples is AI-generated.
